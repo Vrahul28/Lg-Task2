@@ -12,7 +12,7 @@ class ShowLogoKml {
     </Icon>
     <overlayXY x="0" y="1" xunits="fraction" yunits="fraction"/>
     <screenXY x="0.02" y="0.98" xunits="fraction" yunits="fraction"/>
-    <size x="300" y="300" xunits="pixels" yunits="pixels"/>
+    <size x="320" y="249" xunits="pixels" yunits="pixels"/>
   </ScreenOverlay>
 </Document>
 </kml>

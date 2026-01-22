@@ -222,6 +222,7 @@ class ConnectionController extends GetxController{
     await file.close();
   }
 
+  //Upload Kml to Master
   Future<void> uploadKml(SSHClient client) async {
 
     final kml= ThreeDModelKml.show3DModel();
@@ -237,6 +238,7 @@ class ConnectionController extends GetxController{
   }
 
 
+  //Display 3D Model
   Future<bool> displayModel() async {
     // A. Upload the physical 3D asset first
     await uploadModel(client!);
