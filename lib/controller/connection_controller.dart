@@ -30,7 +30,6 @@ class ConnectionController extends GetxController{
     final model= await data.loadConnectionDetails();
 
     name.value.text= model.username;
-    debugPrint('Load Connection: ${model.username}');
     ipAddress.value.text= model.ip;
     portNo.value.text= model.port.toString();
     password.value.text= model.password;
@@ -38,6 +37,7 @@ class ConnectionController extends GetxController{
 
   }
 
+  // Connect To Virtual Machines
   Future<bool> connectToVirtualMachines(
       String host,
       int port,
@@ -56,7 +56,7 @@ class ConnectionController extends GetxController{
 
       final who = await client!.execute('hostname');
       final output = await who.stdout.map((e) => String.fromCharCodes(e)).join();
-      debugPrint('Connected to: $output');
+      debugPrint('✅ Connected to: $output');
       await sendLogo();
 
       //Save Data Locally
@@ -87,7 +87,7 @@ class ConnectionController extends GetxController{
 
       // final result= await client!.execute(cmd);
       final result= await client!.execute('echo "search=India" > /tmp/query.txt');
-      debugPrint('Command Executed');
+      debugPrint('✅ Command Executed');
       return result;
 
     }catch(e){
@@ -99,7 +99,7 @@ class ConnectionController extends GetxController{
   //Send Logo TO Machine
   Future<bool> sendLogo() async {
 
-    final leftScreen = calculateLeftMostScreen(int.parse(rigs.value.text));
+    final leftScreen = calculateLeftScreen(int.parse(rigs.value.text));
 
     final kml= ShowLogoKml.showLogoOnLg();
     await client!.execute("echo '$kml' > /var/www/html/kml/slave_$leftScreen.kml");
@@ -136,7 +136,7 @@ class ConnectionController extends GetxController{
 
       await client!.execute("sshpass -p ${password.value.text} ssh -t lg$screenNumber '$removeCommand'");
 
-      debugPrint('Refresh interval added to screen $screenNumber');
+      debugPrint('✅ Refresh interval added to screen $screenNumber');
 
     } catch (e) {
       debugPrint('Error in _forceRefresh: $e');
@@ -154,7 +154,7 @@ class ConnectionController extends GetxController{
           'echo "flytoview=$cmd" > /tmp/query.txt'
       );
 
-      debugPrint('Fly To Home Command Executed');
+      debugPrint('✅ Fly To Home Command Executed');
       return result1;
 
     }catch(e){
@@ -175,7 +175,7 @@ class ConnectionController extends GetxController{
 
       final result = await client!.execute(clear);
 
-      debugPrint('Clear KML Command Executed');
+      debugPrint('✅ Clear KML Command Executed');
       return result;
 
     }catch(e){
@@ -185,14 +185,14 @@ class ConnectionController extends GetxController{
   }
 
 
-  int calculateLeftMostScreen(int screenNumber) {
+  int calculateLeftScreen(int screenNumber) {
     if (screenNumber == 1) return 1;
     return (screenNumber / 2).floor() + 2;
   }
 
   //Clear Logos
   Future<bool> clearLogo() async {
-    final leftScreen = calculateLeftMostScreen(int.parse(rigs.value.text));
+    final leftScreen = calculateLeftScreen(int.parse(rigs.value.text));
 
     final kml= ClearLogoKml.clearLogoKml();
 
@@ -245,9 +245,9 @@ class ConnectionController extends GetxController{
     await client!.execute(
         'echo "http://lg1:81/kml/pyramid.kml" > /var/www/html/kmls.txt'
     );
-    debugPrint('Display 3D Model Executed');
-
     await flyToPyramid();
+
+    debugPrint('✅ Display 3D Model Executed');
     return true;
   }
 }
